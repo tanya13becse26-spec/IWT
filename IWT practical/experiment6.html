@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Student Registration Portal</title>
+</head>
+<body>
+
+<center>
+<h3>COLLEGE STUDENT REGISTRATION PORTAL</h3>
+<b>ONLINE ADMISSION FORM</b><br>
+</center>
+<hr>
+
+<nav>
+<center>
+<a href="#personal">Personal Details</a> |
+<a href="#academic">Academic Details</a> |
+<a href="#interests">Interests</a> |
+<a href="#guardian">Guardian Details</a>
+
+</center>
+</nav>
+<hr>
+
+<form action="#" method="post" enctype="multipart/form-data">
+
+<fieldset id="personal">
+<legend><b>1. Personal Information</b></legend>
+<table width="100%" cellpadding="3" cellspacing="0">
+<tr>
+<td width="20%">Full Name:</td>
+<td width="30%"><input type="text" name="name" placeholder="Enter full name" required></td>
+<td width="20%">Date of Birth:</td>
+<td><input type="date" name="dob" required></td>
+</tr>
+<tr>
+<td>Email Address:</td>
+<td><input type="email" name="email" placeholder="Enter email" required></td>
+<td>Mobile Number:</td>
+<td><input type="tel" name="phone" placeholder="Enter mobile number" required></td>
+</tr>
+<tr>
+<td>Create Password:</td>
+<td><input type="password" name="password" required></td>
+<td>Gender:</td>
+<td>
+<input type="radio" name="gender" value="Male" required>Male
+<input type="radio" name="gender" value="Female">Female
+<input type="radio" name="gender" value="Other">Other
+</td>
+</tr>
+<tr>
+<td>Full Address:</td>
+<td colspan="3"><textarea name="address" rows="2" cols="55" placeholder="Enter complete address" required></textarea></td>
+</tr>
+<tr>
+<td>City:</td>
+<td><input type="text" name="city" required></td>
+<td>PIN Code:</td>
+<td><input type="text" name="pin" maxlength="6" required></td>
+</tr>
+<tr>
+<td>State:</td>
+<td><input type="text" name="state" required></td>
+<td>Nationality:</td>
+<td><input type="text" name="nationality" value="Indian" required></td>
+</tr>
+</table>
+</fieldset>
+
+<fieldset id="academic">
+<legend><b>2. Academic Information</b></legend>
+<table width="100%" cellpadding="3" cellspacing="0">
+<tr>
+<td width="20%">Roll Number:</td>
+<td width="30%"><input type="text" name="roll" required></td>
+<td width="20%">Select Course:</td>
+<td>
+<select name="course" required>
+<option value="">Choose Course</option>
+<option>B.Tech</option>
+<option>BCA</option>
+<option>BBA</option>
+<option>B.Sc.</option>
+<option>MCA</option>
+<option>MBA</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>Semester:</td>
+<td>
+<select name="semester" required>
+<option value="">Choose Semester</option>
+<option>1st Semester</option>
+<option>2nd Semester</option>
+<option>3rd Semester</option>
+<option>4th Semester</option>
+<option>5th Semester</option>
+<option>6th Semester</option>
+<option>7th Semester</option>
+<option>8th Semester</option>
+</select>
+</td>
+<td>Previous Qualification:</td>
+<td>
+<select name="qualification" required>
+<option value="">Select Qualification</option>
+<option>10th Pass</option>
+<option>12th Pass</option>
+<option>Diploma</option>
+<option>Graduation</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>Previous School/College:</td>
+<td><input type="text" name="school" required></td>
+<td>Percentage (%):</td>
+<td><input type="number" name="percentage" min="0" max="100" step="0.01" required></td>
+</tr>
+<tr>
+<td>Passing Year:</td>
+<td><input type="number" name="year" min="1990" max="2100" required></td>
+<td>Board/University:</td>
+<td><input type="text" name="board" required></td>
+</tr>
+<tr>
+<td>Study Mode:</td>
+<td>
+<select name="mode">
+<option>Regular</option>
+<option>Distance Learning</option>
+</select>
+</td>
+<td>Admission Type:</td>
+<td>
+<select name="admission">
+<option>Fresh Admission</option>
+<option>Lateral Entry</option>
+<option>Transfer Admission</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>Favourite Subject:</td>
+<td><input type="text" name="subjects"></td>
+<td>Preferred Language:</td>
+<td>
+<select name="language">
+<option>English</option>
+<option>Hindi</option>
+<option>Punjabi</option>
+<option>Other</option>
+</select>
+</td>
+</tr>
+</table>
+</fieldset>
+
+<fieldset id="interests">
+<legend><b>3. Interests and Activities</b></legend>
+<table width="100%" cellpadding="3" cellspacing="0">
+<tr>
+<td width="68%" valign="top">
+<b>Select your areas of interest:</b><br>
+<input type="checkbox" name="interests" value="Coding">Coding and Programming
+<input type="checkbox" name="interests" value="Sports">Sports
+<input type="checkbox" name="interests" value="Music">Music
+<input type="checkbox" name="interests" value="Art">Art and Drawing
+<input type="checkbox" name="interests" value="Reading">Reading
+<input type="checkbox" name="interests" value="Volunteering">Volunteering
+<br><br>
+<b>Skills and Achievements:</b><br>
+<textarea name="skills" rows="2" cols="45" placeholder="Enter skills, certificates and achievements"></textarea>
+<br>
+Career Goal: <input type="text" name="career" size="32" placeholder="Enter your career goal">
+<br><br>
+Preferred College Club:
+<select name="club">
+<option>Choose a Club</option>
+<option>Technical Club</option>
+<option>Sports Club</option>
+<option>Cultural Club</option>
+<option>Literary Club</option>
+<option>Environment Club</option>
+</select>
+<br><br>
+Participation:
+<input type="radio" name="participation" value="Yes">Interested
+<input type="radio" name="participation" value="No">Not Interested
+</td>
+<td align="center" valign="middle">
+<img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=500&q=80"
+width="220" height="145" alt="College campus">
+<br><b>Our College Campus</b>
+<br><small>Learn, explore and build your future.</small>
+</td>
+</tr>
+</table>
+</fieldset>
+
+<fieldset id="guardian">
+<legend><b>4. Parent/Guardian Information</b></legend>
+<table width="100%" cellpadding="3" cellspacing="0">
+<tr>
+<td width="22%">Parent/Guardian Name:</td>
+<td width="28%"><input type="text" name="guardianname" required></td>
+<td width="17%">Relationship:</td>
+<td>
+<select name="relation" required>
+<option value="">Select</option>
+<option>Father</option>
+<option>Mother</option>
+<option>Guardian</option>
+<option>Other</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>Contact Number:</td>
+<td><input type="tel" name="guardianphone" required></td>
+<td>Email Address:</td>
+<td><input type="email" name="guardianemail"></td>
+</tr>
+<tr>
+<td>Occupation:</td>
+<td><input type="text" name="occupation"></td>
+<td>Annual Income:</td>
+<td>
+<select name="income">
+<option value="">Select Range</option>
+<option>Below ₹2,00,000</option>
+<option>₹2,00,000–₹5,00,000</option>
+<option>₹5,00,000–₹10,00,000</option>
+<option>Above ₹10,00,000</option>
+</select>
+</td>
+</tr>
+</table>
+</fieldset>
+
+<center>
+<p>
+<input type="submit" value="Register">
+<input type="reset" value="Clear Form">
+</p>
+</center>
+
+</form>
+</body>
+</html>
