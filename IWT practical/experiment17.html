@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 17 - CSS Transforms, Transitions &amp; Keyframe Animations</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    margin: 0;
+    padding: 30px;
+    text-align: center;
+  }
+  /* Keyframe Animations */
+  @keyframes fadeSlideDown {
+    0% { opacity: 0; transform: translateY(-25px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 8px rgba(56, 189, 248, 0.5); }
+    50% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.95); }
+  }
+  @keyframes floatBadge {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .animated-header {
+    animation: fadeSlideDown 0.9s ease-out;
+    margin-bottom: 35px;
+  }
+  .live-pill {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    animation: floatBadge 2.5s infinite ease-in-out;
+  }
+  .cards-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    max-width: 980px;
+    margin: 0 auto 35px;
+  }
+  /* CSS Transforms & Transitions on Cards */
+  .interactive-card {
+    width: 280px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px;
+    transition: transform 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+  }
+  .interactive-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    background-color: #26354d;
+    border-color: #38bdf8;
+  }
+  .icon-box {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    background-color: #0284c7;
+    border-radius: 12px;
+    line-height: 64px;
+    font-size: 26px;
+    font-weight: bold;
+    transition: transform 0.5s ease;
+  }
+  .interactive-card:hover .icon-box {
+    transform: rotate(15deg) scale(1.1);
+  }
+  .glow-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    animation: pulseGlow 2s infinite;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+  }
+  .glow-btn:hover {
+    background-color: #7dd3fc;
+    transform: scale(1.06);
+  }
+</style>
+</head>
+<body>
+
+<div class="animated-header">
+  <span class="live-pill">CSS3 MOTION &amp; INTERACTION LAB</span>
+  <h1 style="margin: 12px 0 6px;">CSS Transforms, Transitions &amp; Keyframe Animations</h1>
+  <p style="color: #94a3b8;">Hover over the cards and icons below to inspect smooth 2D transforms and transitions.</p>
+</div>
+
+<div class="cards-row">
+  <div class="interactive-card">
+    <div class="icon-box">2D</div>
+    <h3>Translate &amp; Scale</h3>
+    <p style="color: #cbd5e1; font-size: 14px;">Cards smoothly elevate using <code>translateY(-10px)</code> and <code>scale(1.03)</code> on hover.</p>
+  </div>
+
+  <div class="interactive-card">
+    <div class="icon-box">360°</div>
+    <h3>Rotate Transform</h3>
+    <p style="color: #cbd5e1; font-size: 14px;">Icon containers rotate smoothly using <code>transform: rotate(15deg)</code> with a 0.5s transition.</p>
+  </div>
+
+  <div class="interactive-card">
+    <div class="icon-box">@KF</div>
+    <h3>Keyframe Animations</h3>
+    <p style="color: #cbd5e1; font-size: 14px;">Header entrance, floating badge, and pulsing CTA button run via <code>@keyframes</code>.</p>
+  </div>
+</div>
+
+<a href="#" class="glow-btn">Explore Interactive Demo</a>
+
+</body>
+</html>
