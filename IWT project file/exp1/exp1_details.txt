@@ -1,0 +1,5 @@
+Subject: Internet and Web Technologies (IWT) - 26CSE0106
+Experiment No.: 1
+
+Aim:
+Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.

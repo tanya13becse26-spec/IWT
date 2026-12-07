@@ -1,0 +1,5 @@
+Subject: Internet and Web Technologies (IWT) - 26CSE0106
+Experiment No.: 5
+
+Aim:
+Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.

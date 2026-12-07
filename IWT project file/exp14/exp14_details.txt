@@ -1,0 +1,5 @@
+Subject: Internet and Web Technologies (IWT) - 26CSE0106
+Experiment No.: 14
+
+Aim:
+Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.

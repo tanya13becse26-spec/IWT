@@ -1,0 +1,418 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Meridian – News Portal (Responsive A4)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #14181F;
+    --red: #D7263D;
+    --gold: #F6C945;
+    --sky: #E8EEF5;
+    --navy: #0B2545;
+    --teal: #13A89E;
+    --paper: #FFFFFF;
+  }
+
+  @page { size: A4; margin: 0; }
+
+  body {
+    background: var(--navy);
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ===== A4 SHEET (desktop default) =====
+     --w is the sheet width in viewport units. The sheet keeps the A4 ratio
+     (210 : 297) and the font-size is --w / 69, so every em below scales with the screen. */
+  .page {
+    --w: clamp(720px, min(100vw, 70.7vh), 1000px);
+    width: var(--w);
+    aspect-ratio: 210 / 297;
+    margin: 0 auto;
+    font-size: calc(var(--w) / 69);
+    padding: 1.3em;
+    border: 0.45em solid var(--gold);
+    background: var(--sky);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    overflow: hidden;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    flex-shrink: 0;
+    padding: 0.45em 0.9em;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.85em;
+    font-weight: bold;
+    display: flex; justify-content: space-between; align-items: center; gap: 1em;
+  }
+  .topbar .live { color: var(--gold); }
+
+  /* ===== MASTHEAD ===== */
+  .masthead {
+    flex-shrink: 0;
+    padding: 0.8em 1em;
+    border: 0.15em solid var(--ink);
+    background: var(--navy);
+    color: var(--paper);
+    display: flex; align-items: stretch; gap: 1em;
+  }
+  .brand { display: flex; flex-direction: column; justify-content: center; }
+  .brand h1 { font-family: Georgia, serif; font-size: 2.4em; line-height: 1.05; white-space: nowrap; }
+  .brand p  { font-size: 0.9em; margin-top: 0.3em; color: var(--gold); }
+  .masthead .info { flex: 1; display: flex; gap: 0.6em; }
+  .masthead .info div {
+    flex: 1;
+    padding: 0.3em 0.5em;
+    border: 0.12em solid var(--gold);
+    background: var(--teal);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .masthead .info strong { font-family: Georgia, serif; font-size: 1.5em; line-height: 1.1; }
+  .masthead .info span   { font-size: 0.8em; margin-top: 0.2em; line-height: 1.2; }
+  .badge {
+    width: 5.6em; flex-shrink: 0;
+    border: 0.15em solid var(--gold);
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 1.1em; letter-spacing: 0.08em;
+  }
+
+  /* ===== NAV ===== */
+  .nav {
+    flex-shrink: 0;
+    display: flex;
+    border: 0.15em solid var(--ink);
+    background: var(--red);
+  }
+  .nav a {
+    flex: 1;
+    padding: 0.6em 0.3em;
+    text-align: center;
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95em;
+    border-right: 0.12em solid var(--ink);
+  }
+  .nav a:last-child { border-right: none; }
+
+  /* ===== STORIES (Flexbox only) ===== */
+  .stories { flex: 1; min-height: 0; display: flex; gap: 0.7em; }
+  .col  { display: flex; flex-direction: column; gap: 0.7em; min-width: 0; min-height: 0; }
+  .main { flex: 2; }
+  .side { flex: 1; }
+  .main .lead { flex: 1.5; }
+  .row  { flex: 1; min-height: 0; display: flex; gap: 0.7em; }
+  .row .card { flex: 1; min-width: 0; }
+  .side .card { flex: 1; }
+  .side .trend { flex: 1.3; }
+
+  .card {
+    min-height: 0;
+    border: 0.15em solid var(--ink);
+    background: var(--paper);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* picture banner: three filled zones side by side */
+  .pic {
+    flex: none;
+    height: 5em;
+    display: flex; align-items: stretch;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 0.6em, transparent 0.6em 1.2em),
+      linear-gradient(135deg, var(--c1), var(--c2));
+    color: var(--paper);
+    border-bottom: 0.15em solid var(--ink);
+  }
+  .pic span { display: flex; align-items: center; justify-content: center; text-align: center; }
+  .pic .zl, .pic .zr {
+    flex: 1;
+    padding: 0 0.4em;v
+    background: rgba(0,0,0,.28);
+    font-weight: bold; font-size: 0.85em; letter-spacing: 0.1em; line-height: 1.25;
+  }
+  .pic .big { flex: 1.4; font-family: Georgia, serif; font-weight: bold; font-size: 1.9em; letter-spacing: 0.06em; }
+
+  .card .text { flex: 1; min-height: 0; padding: 0.6em 0.8em; display: flex; flex-direction: column; justify-content: center; gap: 0.4em; }
+  .card h2 { font-family: Georgia, serif; font-size: 1.4em; line-height: 1.2; }
+  .card p  { font-size: 0.95em; line-height: 1.35; }
+
+  /* two stat boxes that stretch to fill the rest of each small card */
+  .mini { flex: 1; min-height: 3.2em; display: flex; gap: 0.5em; padding: 0 0.8em 0.6em; }
+  .mini span {
+    flex: 1;
+    border: 0.12em solid var(--ink);
+    background: var(--sky);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; font-size: 0.8em; line-height: 1.2;
+  }
+  .mini b { font-family: Georgia, serif; font-size: 2.3em; line-height: 1.1; color: var(--red); }
+
+  .meta {
+    flex-shrink: 0;
+    padding: 0.45em 0.8em;
+    border-top: 0.15em solid var(--ink);
+    background: var(--gold);
+    font-size: 0.8em; font-weight: bold;
+    display: flex; justify-content: space-between;
+  }
+
+  /* lead story */
+  .lead .pic { height: 6em; }
+  .lead .pic .big { flex: 2; font-size: 3.2em; letter-spacing: 0.08em; }
+  .lead .pic .zr  { font-family: Georgia, serif; font-size: 2em; letter-spacing: 0; }
+  .lead .text { justify-content: flex-start; padding: 0.8em 1em; gap: 0.6em; }
+  .lead h2 { font-size: 2em; }
+  .lead p  { font-size: 1.05em; line-height: 1.4; }
+  .lead .points { flex: 1; min-height: 0; display: flex; gap: 0.6em; }
+  .lead .points span {
+    flex: 1;
+    border: 0.12em solid var(--ink);
+    background: var(--sky);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; font-size: 0.9em; line-height: 1.2;
+  }
+  .lead .points b { font-family: Georgia, serif; font-size: 2.4em; line-height: 1.1; color: var(--red); }
+  .lead .steps { flex: 1; min-height: 0; display: flex; gap: 0.6em; }
+  .lead .steps span {
+    flex: 1;
+    border: 0.12em solid var(--ink);
+    background: var(--navy);
+    color: var(--paper);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; font-size: 0.9em; line-height: 1.2;
+  }
+  .lead .steps b { font-family: Georgia, serif; font-size: 1.8em; line-height: 1.1; color: var(--gold); }
+
+  /* ===== TRENDING PANEL ===== */
+  .trend {
+    min-height: 0;
+    border: 0.15em solid var(--ink);
+    background: var(--navy);
+    color: var(--paper);
+    display: flex; flex-direction: column;
+  }
+  .trend h3 { flex-shrink: 0; padding: 0.5em 0.8em; background: var(--red); font-size: 1.1em; }
+  .trend ol { flex: 1; min-height: 0; list-style: none; display: flex; flex-direction: column; }
+  .trend li {
+    flex: 1;
+    padding-left: 0.8em;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+    display: flex; align-items: center; gap: 0.6em;
+    line-height: 1.2;
+  }
+  .trend li:last-child { border-bottom: none; }
+  .trend li b { font-family: Georgia, serif; font-size: 1.9em; color: var(--gold); }
+  .trend .hl { flex: 1; min-width: 0; font-size: 0.95em; }
+  .trend .views {
+    align-self: stretch;
+    width: 4.8em;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--teal);
+    border-left: 0.12em solid var(--gold);
+    font-style: normal; font-weight: bold; font-size: 0.85em; text-align: center;
+  }
+
+  /* ===== MARKET TICKER ===== */
+  .ticker { flex-shrink: 0; display: flex; gap: 0.6em; }
+  .ticker div {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.6em 0.4em;
+    border: 0.15em solid var(--ink);
+    background: var(--paper);
+    text-align: center;
+    font-size: 0.9em;
+  }
+  .ticker b { display: block; font-family: Georgia, serif; font-size: 1.5em; line-height: 1.3; }
+  .up { color: #0B8A4A; font-weight: bold; }
+  .down { color: var(--red); font-weight: bold; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    flex-shrink: 0;
+    padding: 0.65em 1em;
+    border: 0.15em solid var(--ink);
+    background: var(--red);
+    color: var(--paper);
+    font-size: 0.9em; font-weight: bold;
+    display: flex; justify-content: space-between; align-items: center; gap: 1em;
+  }
+
+  /* ===== BREAKPOINTS / MEDIA QUERIES ===== */
+
+  /* TABLET portrait (721px – 1024px): sheet uses the full screen width and scrolls */
+  @media screen and (min-width: 721px) and (max-width: 1024px) and (orientation: portrait) {
+    .page { --w: 100vw; border-width: 0.35em; }
+  }
+
+  /* MOBILE (up to 720px): everything stacks in one column */
+  @media screen and (max-width: 720px) {
+    .page { --w: 100%; width: 100%; aspect-ratio: auto; font-size: clamp(13px, 3.9vw, 16px); padding: 0.6em; border-width: 0.3em; }
+    .topbar { flex-wrap: wrap; justify-content: center; text-align: center; }
+    .masthead { flex-wrap: wrap; justify-content: center; text-align: center; }
+    .brand { flex-basis: 100%; }
+    .brand h1 { font-size: 1.9em; white-space: normal; }
+    .masthead .info { flex-basis: 100%; flex-wrap: wrap; }
+    .masthead .info div { flex: 1 1 28%; padding: 0.6em 0.3em; }
+    .badge { display: none; }
+    .nav { flex-wrap: wrap; }
+    .nav a { flex: 1 1 33%; border-bottom: 0.12em solid var(--ink); }
+    .stories, .row { flex: none; flex-direction: column; }
+    .main, .side, .lead, .row .card, .side .card, .side .trend { flex: none !important; }
+    .lead .points, .lead .steps { min-height: 5em; }
+    .mini { min-height: 4.5em; }
+    .ticker { flex-wrap: wrap; }
+    .ticker div { flex: 1 1 45%; }
+    .footer { flex-direction: column; gap: 0.3em; text-align: center; }
+  }
+
+  /* PRINT: exactly one A4 page */
+  @media print {
+    html, body { background: none; }
+    .page { --w: 210mm; width: 210mm; height: 297mm; aspect-ratio: auto; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <span>Wednesday, 25 November 2026</span>
+    <span class="live">● Live updates every 15 minutes</span>
+    <span>Edition No. 128</span>
+  </div>
+
+  <header class="masthead">
+    <div class="brand">
+      <h1>The Daily Meridian</h1>
+      <p>Your news, on every screen</p>
+    </div>
+    <div class="info">
+      <div><strong>27°C</strong><span>Sunny in Metro City</span></div>
+      <div><strong>6 am</strong><span>Last updated</span></div>
+      <div><strong>2.4M</strong><span>Daily readers</span></div>
+    </div>
+    <div class="badge">LIVE</div>
+  </header>
+
+  <nav class="nav">
+    <a href="#">Home</a><a href="#">World</a><a href="#">Business</a><a href="#">Tech</a><a href="#">Sports</a><a href="#">Health</a>
+  </nav>
+
+  <main class="stories">
+
+    <div class="col main">
+
+      <article class="card lead">
+        <div class="pic" style="--c1:#D7263D;--c2:#6E0F1E"><span class="zl">TOP<br>STORY</span><span class="big">ENERGY</span><span class="zr">2035</span></div>
+        <div class="text">
+          <h2>Metro City Unveils Plan to Power Every Home With Clean Energy by 2035</h2>
+          <p>The council approved a ten-year programme of solar rooftops, wind farms and battery storage. Officials say household bills will fall within three years while thousands of local jobs are created.</p>
+          <p>Work begins next spring with rooftop panels on public buildings, followed by two offshore wind farms and a citywide network of neighbourhood batteries.</p>
+          <div class="points">
+            <span><b>$4.2B</b>Investment<small>Infrastructure funding</small></span>
+<span><b>1.2M</b>Homes Covered<small>Clean power coverage</small></span>
+<span><b>9,000</b>New Jobs<small>Green employment</small></span>
+          </div>
+          <div class="steps">
+            <span><b>2026</b>Plan approved</span>
+            <span><b>2028</b>Rooftops live</span>
+            <span><b>2031</b>Wind farms</span>
+            <span><b>2035</b>Full coverage</span>
+          </div>
+        </div>
+        <div class="meta"><span>By Staff Reporter</span><span>6 min read</span></div>
+      </article>
+
+      <div class="row">
+        <article class="card">
+          <div class="pic" style="--c1:#13A89E;--c2:#0A5C57"><span class="zl">TECH</span><span class="big">AI</span></div>
+          <div class="text">
+            <h2>Pocket-Sized AI Tutor Launches in 40 Schools</h2>
+            <p>Teachers report better homework completion in the first month of use.</p>
+            <p>Students get hints instead of answers, and parents see a weekly progress summary.</p>
+          </div>
+          <div class="mini"><span><b>40</b>schools</span><span><b>92%</b>teacher approval</span></div>
+          <div class="meta"><span>Technology</span><span>4 min read</span></div>
+        </article>
+
+        <article class="card">
+          <div class="pic" style="--c1:#2D6CDF;--c2:#12306E"><span class="zl">SPORTS</span><span class="big">FINAL</span></div>
+          <div class="text">
+            <h2>Harbor FC Win League Title With a Last-Minute Goal</h2>
+            <p>Thousands filled the streets to celebrate the first title in 20 years.</p>
+            <p>The winning goal came in the 93rd minute, sealing a 2–1 victory at home.</p>
+          </div>
+          <div class="mini"><span><b>2–1</b>final score</span><span><b>93'</b>winning goal</span></div>
+          <div class="meta"><span>Sports</span><span>3 min read</span></div>
+        </article>
+      </div>
+
+    </div>
+
+    <div class="col side">
+
+      <article class="card">
+        <div class="pic" style="--c1:#F08A24;--c2:#9A4A06"><span class="zl">BUSINESS</span><span class="big">SALES</span></div>
+        <div class="text">
+          <h2>Small Shops See Biggest Sales Jump in Five Years</h2>
+          <p>Local markets lead the growth this festive season.</p>
+        </div>
+        <div class="mini"><span><b>+18%</b>sales</span><span><b>5 yrs</b>best result</span></div>
+        <div class="meta"><span>Business</span><span>5 min read</span></div>
+      </article>
+
+      <article class="card">
+        <div class="pic" style="--c1:#7B3FE4;--c2:#3A1A82"><span class="zl">HEALTH</span><span class="big">WALK</span></div>
+        <div class="text">
+          <h2>Study: Ten-Minute Daily Walks May Reduce Fatigue</h2>
+          <p>Researchers followed 2,000 adults for six months.</p>
+        </div>
+        <div class="mini"><span><b>2,000</b>adults</span><span><b>6 mo</b>study length</span></div>
+        <div class="meta"><span>Health</span><span>3 min read</span></div>
+      </article>
+
+      <aside class="trend">
+        <h3>Trending Now</h3>
+        <ol>
+          <li><b>1</b><span class="hl">Fuel prices fall for third week</span><em class="views">48K<br>reads</em></li>
+          <li><b>2</b><span class="hl">New metro line opens Monday</span><em class="views">41K<br>reads</em></li>
+          <li><b>3</b><span class="hl">Winter exams timetable released</span><em class="views">36K<br>reads</em></li>
+          <li><b>4</b><span class="hl">Film festival announces lineup</span><em class="views">29K<br>reads</em></li>
+          <li><b>5</b><span class="hl">Cold wave expected this weekend</span><em class="views">22K<br>reads</em></li>
+        </ol>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <section class="ticker">
+    <div>Stock Index<b>24,310</b><span class="up">▲ 0.8%</span></div>
+    <div>Gold<b>$2,480</b><span class="down">▼ 0.2%</span></div>
+    <div>Crude Oil<b>$78.40</b><span class="up">▲ 1.1%</span></div>
+    <div>USD / EUR<b>0.92</b><span class="down">▼ 0.1%</span></div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 The Daily Meridian</span>
+    <span>About · Contact · Subscribe</span>
+    <span>news@dailymeridian.example</span>
+  </footer>
+
+</div>
+</body>
+</html>
